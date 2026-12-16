@@ -41,41 +41,6 @@ Use Listings API from your AI assistant:
 - [Grok](https://grok-build.directory/plugins/listings-api)
 - [MCP server](https://www.listingsapi.com/mcp)
 
-## Run it locally
-
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # writes the static site to dist/
-```
-
-## Write a post
-
-Add a Markdown file to `src/content/posts/`. The file name becomes the URL: `my-post.md` is served at `/posts/my-post/`.
-
-```yaml
----
-title: "The H1 readers see on the page"
-seoTitle: "The <title> tag, main keyword first"   # 60 characters at most
-description: "The meta description shown in search results and link previews."   # 140 to 160 characters
-pubDate: 2026-12-16
-tags: [reviews, google, curl]
-draft: false
----
-```
-
-The build fails if `seoTitle` is longer than 60 characters or `description` is outside 140 to 160 characters, so every page ships with usable search tags.
-
-## How publishing works
-
-A push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-
-1. **build**: Astro builds the static site.
-2. **deploy**: GitHub Pages publishes it to [listings-api.github.io](https://listings-api.github.io).
-3. **indexnow**: [`scripts/indexnow.mjs`](scripts/indexnow.mjs) reads the live sitemap and submits every page to IndexNow (Bing, Yandex, Seznam and Naver).
-
-Each build also generates `sitemap-index.xml`, `rss.xml`, `robots.txt` (open to every crawler and AI agent) and `llms.txt` (a plain-text map of the blog for AI agents).
-
 ## Follow Listings API
 
 [LinkedIn](https://www.linkedin.com/company/144155369/) · [X](https://x.com/ListingsAPI) · [Facebook](https://www.facebook.com/listingsapi/) · [Instagram](https://www.instagram.com/listingsapi/) · [YouTube](https://www.youtube.com/channel/UCHYgYfW3JJfl6BdfPR8nS0Q)
