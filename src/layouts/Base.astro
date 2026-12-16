@@ -1,0 +1,64 @@
+---
+import '../styles/site.css';
+import SocialLinks from '../components/SocialLinks.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+}
+const { title, description, canonical, type = 'website' } = Astro.props;
+const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Listings API blog" href="/rss.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="Listings API" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="https://www.listingsapi.com" aria-label="Listings API home">
+          <svg viewBox="0 0 34 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="pin" x1="4" y1="3" x2="30" y2="37" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5BB0FF"></stop><stop offset="1" stop-color="#2C6BE0"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M17 3.2C10 3.2 4.3 8.9 4.3 16c0 8.7 12.7 20.6 12.7 20.6S29.7 24.7 29.7 16C29.7 8.9 24 3.2 17 3.2Z" stroke="url(#pin)" stroke-width="2.6"></path>
+            <rect x="9.8" y="9.6" width="14.4" height="12.4" rx="3.4" stroke="url(#pin)" stroke-width="2.1"></rect>
+            <path d="M14 13.4 11.4 15.9 14 18.4M20 13.4 22.6 15.9 20 18.4" stroke="url(#pin)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="logo-word">Listings <span class="logo-api">API</span></span>
+        </a>
+        <nav class="nav">
+          <a class="hide-sm" href="https://www.listingsapi.com/docs">Docs</a>
+          <a class="hide-sm" href="https://github.com/listings-api">GitHub</a>
+          <a class="btn" href="https://www.listingsapi.com/pricing">Get API key</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {year} Listings API · <a href="/rss.xml">RSS</a></span>
+        <SocialLinks />
+      </div>
+    </footer>
+  </body>
+</html>

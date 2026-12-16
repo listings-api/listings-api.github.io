@@ -1,0 +1,12 @@
+---
+import { SOCIAL } from '../data/social';
+---
+<ul class="social">
+  {SOCIAL.map((s) => (
+    <li>
+      <a href={s.url || '#'} aria-label={`Listings API on ${s.name}`} target="_blank" rel="noopener" data-missing={s.url ? undefined : 'true'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={s.path}></path></svg>
+      </a>
+    </li>
+  ))}
+</ul>

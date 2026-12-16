@@ -1,0 +1,18 @@
+---
+/* Where Listings API is listed as an MCP connector or plugin. The www short
+   links redirect to each directory page; Grok has no short link yet. */
+interface Props { label?: string }
+const { label = 'Official plugins' } = Astro.props;
+const links = [
+  { name: 'Claude', href: 'https://www.listingsapi.com/claude' },
+  { name: 'ChatGPT', href: 'https://www.listingsapi.com/chatgpt' },
+  { name: 'Grok', href: 'https://grok-build.directory/plugins/listings-api' },
+  { name: 'MCP server', href: 'https://www.listingsapi.com/mcp' },
+];
+---
+<div class="ask-ai">
+  <span class="ask-label">{label}</span>
+  <div class="ask-links">
+    {links.map((l) => <a class="ghost" href={l.href} target="_blank" rel="noopener">{l.name}</a>)}
+  </div>
+</div>

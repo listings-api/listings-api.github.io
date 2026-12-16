@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import AskAI from '../../components/AskAI.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const date = d.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+---
+
+<Base title={d.seoTitle} description={d.description} canonical={d.canonical} type="article">
+  <article class="post">
+    <header>
+      <h1>{d.title}</h1>
+      <div class="meta">
+        <time datetime={d.pubDate.toISOString()}>{date}</time>
+        <span>{words.toLocaleString()} words</span>
+      </div>
+      {d.tags.length > 0 && <div class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+    </header>
+    <div class="prose"><Content /></div>
+    <aside class="cta">
+      <span class="kicker">Try it</span>
+      <h2>Get a Listings API key</h2>
+      <p>Run the calls above against your own locations.</p>
+      <div class="row">
+        <a class="btn" href="https://www.listingsapi.com/pricing">Get API key</a>
+        <a class="ghost" href="https://www.listingsapi.com/docs">Read the docs</a>
+      </div>
+      <AskAI />
+    </aside>
+  </article>
+</Base>

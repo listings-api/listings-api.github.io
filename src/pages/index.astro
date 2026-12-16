@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import AskAI from '../components/AskAI.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="Listings API blog: GBP, Yelp and Apple Maps API guides" description="Code guides for the Google Business Profile API, Google reviews API, Yelp API and Apple Business Connect API: manage listings and reviews for many locations.">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Build with Listings API</h1>
+      <p>Code walkthroughs for developers who manage business listings, reviews, analytics and posts from their own app. Every example uses real endpoints from the docs.</p>
+      <AskAI />
+    </div>
+  </section>
+  <section class="wrap">
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <a href={`/posts/${p.id}/`}>
+            <time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time>
+            <div>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
