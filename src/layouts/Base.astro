@@ -10,6 +10,7 @@ interface Props {
 }
 const { title, description, canonical, type = 'website' } = Astro.props;
 const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
 const year = new Date().getFullYear();
 ---
 
@@ -28,7 +29,15 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:site_name" content="Listings API" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Listings API: APIs, SDKs and an MCP for local search citations, reviews, analytics and posts" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ListingsAPI" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <header class="site-header">

@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
   return rss({
     title: 'Listings API blog',
-    description: 'Code walkthroughs for the Listings API.',
+    description: 'API guides for the Listings API.',
     site: context.site!,
     items: posts.map((p) => ({
       title: p.data.title,

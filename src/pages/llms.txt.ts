@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     '# Listings API blog',
     '',
-    '> Code guides for the Listings API: manage business listings, reviews, analytics and posts for many locations from your own app, with cURL, Python and Node examples.',
+    '> API guides for the Listings API: manage business listings, reviews, analytics and posts for many locations from your own app, with cURL, Python and Node examples.',
     '',
     '## Posts',
     '',
