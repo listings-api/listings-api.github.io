@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://listings-api.github.io">
-    <img src="public/og-image.png" alt="Listings API: APIs, SDKs and an MCP for local search citations, reviews, analytics and posts" width="760">
+    <img src=".github/assets/logo.png" alt="Listings API logo" width="120">
   </a>
 </p>
 
